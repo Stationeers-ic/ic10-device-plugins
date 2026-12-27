@@ -31,6 +31,186 @@
 			"file": "plugins/activate-timeout.cjs",
 			"sha256": "f95b335407f0c3709a4fada4fc21b4e6bd62048b9a19c5755467aa9a47af0441",
 			"size": 1206
+		},
+		{
+			"schemaVersion": 1,
+			"apiVersion": 1,
+			"id": "arc-furnace-smelting",
+			"version": "1.0.0",
+			"name": {
+				"en": "Arc Furnace Smelting",
+				"ru": "Плавка в дуговой печи"
+			},
+			"description": {
+				"en": "Smelts eight basic ores one unit at a time using wiki-based recipe times and power. Handles blocked exports and counters. Smelting gas byproducts are not modeled.",
+				"ru": "Плавит восемь базовых руд по одной единице со временем и энергией из wiki. Обрабатывает занятый выход и счётчики. Побочные газы плавки не моделируются."
+			},
+			"authors": [
+				"Stationeers-ic contributors"
+			],
+			"license": "MIT",
+			"tags": [
+				"arc-furnace",
+				"smelting",
+				"ore"
+			],
+			"recommendedDevices": [
+				"StructureArcFurnace"
+			],
+			"homepage": "https://github.com/Stationeers-ic/ic10-device-plugins",
+			"file": "plugins/arc-furnace-smelting.cjs",
+			"sha256": "1edca52854228497032c12bf6741dac19b22621e05b1f4ef3acdfdc88ed541cc",
+			"size": 4407
+		},
+		{
+			"schemaVersion": 1,
+			"apiVersion": 1,
+			"id": "autolathe-fabrication",
+			"version": "1.0.0",
+			"name": {
+				"en": "Autolathe Fabrication",
+				"ru": "Производство в автотокарном станке"
+			},
+			"description": {
+				"en": "Fabricates five starter recipes selected by RecipeHash. Imports ingots as reagents, tracks completion, repeats while active, and purges materials. Printer memory opcodes are not modeled.",
+				"ru": "Производит пять начальных рецептов по RecipeHash. Принимает слитки как реагенты, показывает прогресс, повторяет производство и выгружает материалы. Команды printer memory не моделируются."
+			},
+			"authors": [
+				"Stationeers-ic contributors"
+			],
+			"license": "MIT",
+			"tags": [
+				"autolathe",
+				"fabrication",
+				"printer"
+			],
+			"recommendedDevices": [
+				"StructureAutolathe"
+			],
+			"homepage": "https://github.com/Stationeers-ic/ic10-device-plugins",
+			"file": "plugins/autolathe-fabrication.cjs",
+			"sha256": "886d3b1b8dcf75cb5c2a4c9a50b3cc2da4f4babd12c4708dd8145b97d427e152",
+			"size": 5624
+		},
+		{
+			"schemaVersion": 1,
+			"apiVersion": 1,
+			"id": "centrifuge-processing",
+			"version": "1.0.0",
+			"name": {
+				"en": "Centrifuge Processing",
+				"ru": "Разделение в центрифуге"
+			},
+			"description": {
+				"en": "Separates Reagent Mix composition with 100 RPM spin-up, 400-unit capacity, and open-lid draining. Dirty Ore without composition uses a deterministic ore cycle; planet weighting is unavailable.",
+				"ru": "Разделяет состав Reagent Mix с разгоном до 100 RPM, ёмкостью 400 и выгрузкой при открытой крышке. Dirty Ore без состава использует детерминированный цикл руд; параметры планеты недоступны."
+			},
+			"authors": [
+				"Stationeers-ic contributors"
+			],
+			"license": "MIT",
+			"tags": [
+				"centrifuge",
+				"recycling",
+				"ore"
+			],
+			"recommendedDevices": [
+				"StructureCentrifuge"
+			],
+			"homepage": "https://github.com/Stationeers-ic/ic10-device-plugins",
+			"file": "plugins/centrifuge-processing.cjs",
+			"sha256": "20ab0eeb69da216db7ba412ba662f56cf282122c4761c2f642a44f0664d4ac79",
+			"size": 5574
+		},
+		{
+			"schemaVersion": 1,
+			"apiVersion": 1,
+			"id": "electronics-printer-fabrication",
+			"version": "1.0.0",
+			"name": {
+				"en": "Electronics Printer Fabrication",
+				"ru": "Производство в принтере электроники"
+			},
+			"description": {
+				"en": "Fabricates Cable Coil, IC10, and Station Battery recipes selected by RecipeHash. Includes reagent storage, completion, repeated production, and purge. Printer memory opcodes are not modeled.",
+				"ru": "Производит Cable Coil, IC10 и Station Battery по RecipeHash. Поддерживает реагенты, прогресс, повторное производство и выгрузку. Команды printer memory не моделируются."
+			},
+			"authors": [
+				"Stationeers-ic contributors"
+			],
+			"license": "MIT",
+			"tags": [
+				"electronics",
+				"printer",
+				"fabrication"
+			],
+			"recommendedDevices": [
+				"StructureElectronicsPrinter"
+			],
+			"homepage": "https://github.com/Stationeers-ic/ic10-device-plugins",
+			"file": "plugins/electronics-printer-fabrication.cjs",
+			"sha256": "0889177740f2052237d769cdedc8e02e02886cc6022f1d024da743655916f503",
+			"size": 5634
+		},
+		{
+			"schemaVersion": 1,
+			"apiVersion": 1,
+			"id": "gas-filtration",
+			"version": "1.0.0",
+			"name": {
+				"en": "Gas Filtration",
+				"ru": "Фильтрация газов"
+			},
+			"description": {
+				"en": "Separates seven logic gas types through two filters with pressure-differential throughput and filter wear. Uses virtual 10 L gas parcels; real pipe atmospheres are not changed.",
+				"ru": "Разделяет семь типов logic-газов двумя фильтрами с учётом перепада давления и износа. Использует виртуальные объёмы 10 л; реальная атмосфера труб не изменяется."
+			},
+			"authors": [
+				"Stationeers-ic contributors"
+			],
+			"license": "MIT",
+			"tags": [
+				"filtration",
+				"gas",
+				"atmosphere"
+			],
+			"recommendedDevices": [
+				"StructureFiltration"
+			],
+			"homepage": "https://github.com/Stationeers-ic/ic10-device-plugins",
+			"file": "plugins/gas-filtration.cjs",
+			"sha256": "bba875e39df9e21bbe4d866711b69a9f405cc5929852adf70833142fce7202ff",
+			"size": 5577
+		},
+		{
+			"schemaVersion": 1,
+			"apiVersion": 1,
+			"id": "recycler-processing",
+			"version": "1.0.0",
+			"name": {
+				"en": "Recycler Processing",
+				"ru": "Переработка в утилизаторе"
+			},
+			"description": {
+				"en": "Recycles supported starter items into fractional materials, returning half of print recipes and full furnace recipes. Emits composition-preserving Reagent Mix at 50 units or after three idle seconds.",
+				"ru": "Разбирает поддерживаемые предметы в дробные материалы: 50% print-рецептов и полные furnace-рецепты. Выдаёт Reagent Mix с составом при 50 единицах или после трёх секунд простоя."
+			},
+			"authors": [
+				"Stationeers-ic contributors"
+			],
+			"license": "MIT",
+			"tags": [
+				"recycler",
+				"recycling",
+				"reagent-mix"
+			],
+			"recommendedDevices": [
+				"StructureRecycler"
+			],
+			"homepage": "https://github.com/Stationeers-ic/ic10-device-plugins",
+			"file": "plugins/recycler-processing.cjs",
+			"sha256": "19fac4fc42662c4fb9b21b0c7676bb2c61ca6ad87e5fba9826788ab187fa95ff",
+			"size": 4282
 		}
 	]
 }

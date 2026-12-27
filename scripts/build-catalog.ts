@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 
-import { DevicesByPrefabName } from "@stationeers-ic/ic10";
+import { DevicesByPrefabName, Items } from "@stationeers-ic/ic10";
 
 interface PluginManifest {
 	schemaVersion: 1;
@@ -129,6 +129,9 @@ const plugins = files
 		const withoutMetadata = source.replace(/\/\*\s*ic10-plugin\s*\r?\n[\s\S]*?\r?\n\s*\*\//, "");
 		for (const capability of forbiddenCapabilities) {
 			assert(!capability.pattern.test(withoutMetadata), entry.name, `forbidden ${capability.label}`);
+		}
+		for (const match of withoutMetadata.matchAll(/\bcreateItem\(\s*["']([^"']+)["']/g)) {
+			assert(Items.hasValue(match[1] as any), entry.name, `unknown createItem name ${match[1]}`);
 		}
 		return {
 			...metadata,

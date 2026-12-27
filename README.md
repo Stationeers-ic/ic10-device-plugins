@@ -10,6 +10,23 @@ https://raw.githubusercontent.com/Stationeers-ic/ic10-device-plugins/main/catalo
 
 The official catalog is included by default in the environment editor's **Store** tab. Users can search the catalog, download a plugin into their project, and attach it to a device. Additional HTTPS catalogs can be added as custom repositories.
 
+## Available game behaviors
+
+| Plugin                            | Device                        | Initial behavior                                                                                                    |
+| --------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `arc-furnace-smelting`            | `StructureArcFurnace`         | Eight basic ores with recipe-specific time and power, export blocking, and counters.                                |
+| `autolathe-fabrication`           | `StructureAutolathe`          | Iron Sheets/Frames, Steel Sheets/Frames, and Arc Furnace Kit through `RecipeHash`, reagents, completion, and purge. |
+| `gas-filtration`                  | `StructureFiltration`         | Seven gas types, two filters, pressure-differential throughput, filtered/waste outputs, and filter wear.            |
+| `electronics-printer-fabrication` | `StructureElectronicsPrinter` | Cable Coil, Integrated Circuit (IC10), and Station Battery with reagent storage and completion.                     |
+| `recycler-processing`             | `StructureRecycler`           | Half print-recipe returns, full furnace recipes, fractional material storage, and timed Reagent Mix output.         |
+| `centrifuge-processing`           | `StructureCentrifuge`         | Reagent Mix separation, spin-up/down, 400-unit capacity, fractional remainders, and open-lid draining.              |
+
+Recipe values and mechanics are based on the [Arc Furnace](https://stationeers-wiki.com/Arc_Furnace), [Autolathe](https://stationeers-wiki.com/Autolathe), [Filtration](https://stationeers-wiki.com/Filtration), [Electronics Printer](https://stationeers-wiki.com/Electronics_Printer), and [recycling/centrifuge guide](https://stationeers.de/en/knowledge/guides/recycling-und-zentrifuge).
+
+The initial recipe tables intentionally contain only the documented starter entries. Smelting gas byproducts, Furnace alloy temperature/pressure windows, and printer memory opcodes are not modeled. Filtration updates virtual logic gas parcels with a fixed 10 L volume rather than real pipe atmospheres. Dirty Ore without a saved composition uses a deterministic ore cycle because planet weighting is unavailable.
+
+Reagent Mix preserves fractional per-stack composition through environment serialization and plugin snapshots, enabling the chain `Recycler → Centrifuge → Arc Furnace` without losing its material ratios.
+
 ## Install a plugin manually
 
 Copy a file from `plugins/` into your project and add its path to a device in `.ic.json`:
