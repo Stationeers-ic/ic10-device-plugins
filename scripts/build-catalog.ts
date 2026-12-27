@@ -28,6 +28,20 @@ const pluginsDirectory = join(root, "plugins");
 const catalogPath = join(root, "catalog.json");
 const semver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const forbiddenCapabilities: Array<{ pattern: RegExp; label: string }> = [
+	{ pattern: /\brequire\s*\(/, label: "module loading" },
+	{ pattern: /\bimport\s*\(/, label: "dynamic imports" },
+	{ pattern: /\bprocess\b/, label: "process access" },
+	{ pattern: /\bBuffer\b/, label: "binary Node.js access" },
+	{ pattern: /\bfetch\s*\(/, label: "network access" },
+	{ pattern: /\b(?:XMLHttpRequest|WebSocket|EventSource|importScripts)\b/, label: "network access" },
+	{ pattern: /\b(?:Deno|Bun)\b/, label: "host runtime access" },
+	{ pattern: /\b(?:Worker|SharedArrayBuffer|Atomics)\b/, label: "worker or shared-memory access" },
+	{ pattern: /\b(?:eval|Function)\s*\(/, label: "dynamic code execution" },
+	{ pattern: /\bWebAssembly\b/, label: "WebAssembly execution" },
+	{ pattern: /\b(?:setTimeout|setInterval|setImmediate)\s*\(/, label: "host timers" },
+	{ pattern: /\b(?:child_process|fs\/promises|node:|npm:|https?:\/\/)/, label: "external resources" },
+];
 
 function assert(condition: unknown, file: string, message: string): asserts condition {
 	if (!condition) throw new Error(`${file}: ${message}`);
@@ -112,8 +126,10 @@ const plugins = files
 		const metadata = manifest(source, entry.name);
 		assert(source.length <= 128 * 1024, entry.name, "plugin exceeds the 128 KiB source limit");
 		assert(/\bmodule\.exports\s*=/.test(source), entry.name, "module.exports must provide the behavior factory");
-		assert(!/\brequire\s*\(/.test(source), entry.name, "plugins must be self-contained and cannot require modules");
-		assert(!/\bimport\s*\(/.test(source), entry.name, "dynamic imports are not allowed");
+		const withoutMetadata = source.replace(/\/\*\s*ic10-plugin\s*\r?\n[\s\S]*?\r?\n\s*\*\//, "");
+		for (const capability of forbiddenCapabilities) {
+			assert(!capability.pattern.test(withoutMetadata), entry.name, `forbidden ${capability.label}`);
+		}
 		return {
 			...metadata,
 			file: `plugins/${entry.name}`,

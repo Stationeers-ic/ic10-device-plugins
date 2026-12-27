@@ -22,7 +22,7 @@ Copy a file from `plugins/` into your project and add its path to a device in `.
 }
 ```
 
-Debugging requires a trusted VS Code workspace. Plugin code runs with Node.js permissions.
+Debugging requires a trusted VS Code workspace. Plugins run in an isolated worker VM without filesystem, network, process, module-loading, timer, or dynamic-code capabilities. Device changes pass through a validated command boundary.
 
 ## Publish a plugin
 
