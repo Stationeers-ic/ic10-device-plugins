@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"name": "IC10 Device Plugins",
+	"repository": "https://github.com/Stationeers-ic/ic10-device-plugins",
+	"plugins": [
+		{
+			"schemaVersion": 1,
+			"apiVersion": 1,
+			"id": "activate-timeout",
+			"version": "1.0.0",
+			"name": {
+				"en": "Activate Timeout",
+				"ru": "Таймер Activate"
+			},
+			"description": {
+				"en": "Resets Activate to zero ten seconds after it becomes active. Useful for testing timed device behavior while stepping through IC10.",
+				"ru": "Сбрасывает Activate в ноль через десять секунд после активации. Помогает проверять временное поведение устройств при пошаговой отладке IC10."
+			},
+			"authors": [
+				"Stationeers-ic contributors"
+			],
+			"license": "MIT",
+			"tags": [
+				"automation",
+				"timer"
+			],
+			"recommendedDevices": [
+				"StructureFurnace"
+			],
+			"homepage": "https://github.com/Stationeers-ic/ic10-device-plugins",
+			"file": "plugins/activate-timeout.cjs",
+			"sha256": "f95b335407f0c3709a4fada4fc21b4e6bd62048b9a19c5755467aa9a47af0441",
+			"size": 1206
+		}
+	]
+}
